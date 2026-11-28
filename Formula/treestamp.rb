@@ -3,8 +3,8 @@ class Treestamp < Formula
 
   desc "Generate and maintain directory trees for project documentation"
   homepage "https://treestamp.reponomics.org"
-  url "https://files.pythonhosted.org/packages/ef/9e/8fa7f2f3712bccc8a7b0820494b9309d52e2536368f82386eecf5f94aa62/treestamp-1.0.0.tar.gz"
-  sha256 "753f6f4b80227bb7121b835fcdca6f8965b302fff9d0edde745d53ca368aefbb"
+  url "https://files.pythonhosted.org/packages/2c/b9/2c5c2bd01e3814326a9ca3baacd3a6fda599ee92a051af56c96fcb129b7c/treestamp-2.0.0.tar.gz"
+  sha256 "20e30b5e9e0dea8323914d31f286167c45f1163ad9128a2bb84523dbc47688bc"
   license "MIT"
 
   depends_on "git"
@@ -70,15 +70,17 @@ class Treestamp < Formula
       # Fixture
 
       <!-- treestamp:start -->
-      ```text
-      .
+
+      ```sh
+      ./
       └── src/ (99 files)
       ```
+
       <!-- treestamp:end -->
     MARKDOWN
     system "git", "add", "."
 
-    assert_match "src/ (1 file)", shell_output("#{bin}/treestamp --print")
+    assert_match "src/ (1 file)", shell_output("#{bin}/treestamp new --print")
     shell_output("#{bin}/treestamp check README.md", 1)
     system bin/"treestamp", "update", "README.md"
     system bin/"treestamp", "check", "README.md"
