@@ -3,8 +3,8 @@ class Treestamp < Formula
 
   desc "Generate and maintain directory trees for project documentation"
   homepage "https://treestamp.reponomics.org"
-  url "https://files.pythonhosted.org/packages/ef/9e/8fa7f2f3712bccc8a7b0820494b9309d52e2536368f82386eecf5f94aa62/treestamp-1.0.0.tar.gz"
-  sha256 "753f6f4b80227bb7121b835fcdca6f8965b302fff9d0edde745d53ca368aefbb"
+  url "https://files.pythonhosted.org/packages/2c/b9/2c5c2bd01e3814326a9ca3baacd3a6fda599ee92a051af56c96fcb129b7c/treestamp-2.0.0.tar.gz"
+  sha256 "20e30b5e9e0dea8323914d31f286167c45f1163ad9128a2bb84523dbc47688bc"
   license "MIT"
 
   depends_on "git"
@@ -16,13 +16,13 @@ class Treestamp < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz"
-    sha256 "04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49"
+    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
+    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
   end
 
   resource "mdit-py-plugins" do
-    url "https://files.pythonhosted.org/packages/59/fc/f8d0863f8862f25602c0404d75568e89fb6b4109804645e5cdfb1be5cf56/mdit_py_plugins-0.6.1.tar.gz"
-    sha256 "a2bca0f039f39dbd35fb74ae1b5f998608c437463371f0ff7f49a19a17a114d0"
+    url "https://files.pythonhosted.org/packages/ad/a4/77a4e1be19fd9b08993c76d5e54979ac836b327754f1f5fecfed1b56cc67/mdit_py_plugins-0.7.0.tar.gz"
+    sha256 "26d2179227aaf4d1dc7acffe7a738cbd15cade6b5a61cff0a2cbf9fed93efede"
   end
 
   resource "mdurl" do
@@ -31,8 +31,8 @@ class Treestamp < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/a1/f1/602599e5879fce55f44b8021d28bd3817d87198a6be63e5c9d7e31891f0d/platformdirs-4.14.4.tar.gz"
-    sha256 "edb4a4aea570d69eb83e6b0973b588bbf868fb0dde2894106d6667739f017751"
+    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
+    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
   end
 
   resource "pygments" do
@@ -70,15 +70,17 @@ class Treestamp < Formula
       # Fixture
 
       <!-- treestamp:start -->
-      ```text
-      .
+
+      ```sh
+      ./
       └── src/ (99 files)
       ```
+
       <!-- treestamp:end -->
     MARKDOWN
     system "git", "add", "."
 
-    assert_match "src/ (1 file)", shell_output("#{bin}/treestamp --print")
+    assert_match "src/ (1 file)", shell_output("#{bin}/treestamp new --print")
     shell_output("#{bin}/treestamp check README.md", 1)
     system bin/"treestamp", "update", "README.md"
     system bin/"treestamp", "check", "README.md"
