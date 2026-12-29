@@ -10,7 +10,7 @@ Homebrew formulae maintained by [Reponomics](https://github.com/reponomics).
 brew install reponomics/tap/treestamp
 ```
 
-Homebrew installs Python, Git, and the application's Python dependencies. Run `treestamp` inside a Git repository to open the editor, or use `treestamp --print` to print a tree. See the [Treestamp documentation](https://github.com/reponomics/treestamp#readme) for editing, checking, and updating documents.
+Homebrew installs Python, Git, and the application's Python dependencies. Run `treestamp` inside a Git repository to open the editor, or use `treestamp new --print` to print a tree. See the [Treestamp documentation](https://github.com/reponomics/treestamp#readme) for editing, checking, and updating documents.
 
 This formula installs from the checksummed PyPI source release. Prebuilt bottles and automatic formula updates are not enabled. Source installations are tested by CI on macOS 26 and Ubuntu 24.04.
 
